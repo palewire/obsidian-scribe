@@ -52,7 +52,7 @@ A note that was deleted or renamed does not remove anything from Knowledge.
 
 ## 5. Finish
 
-Set `listedThrough` to the `modified` time of the last note examined, or to now if every listed note was dealt with. Then end with one line:
+Set `listedThrough` to the `modified` time of the last note examined, or to now if every listed note was dealt with. It must not pass a note that failed and has fewer than 3 `tries`: use that note's `modified` time instead, so the next run lists it again. Then end with one line:
 
 `Scribe status: on — <examined> examined, <ingested> ingested, <skipped> skipped, <failed> failed, <left> left`
 
