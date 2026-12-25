@@ -28,6 +28,13 @@
         },
         "description": "Never read notes under these folders."
       },
+      "ignore": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Never read notes matching these patterns, such as *.excalidraw.md or journal*. Works like .gitignore, without ! exceptions."
+      },
       "maxNoteBytes": {
         "type": "integer",
         "minimum": 1000,
@@ -40,13 +47,6 @@
   "activation": {
     "onStartup": false
   },
-  "contracts": {
-    "tools": [
-      "obsidian_scribe_check",
-      "obsidian_scribe_list",
-      "obsidian_scribe_note"
-    ]
-  },
   "skills": [
     "./skills"
   ],
@@ -58,6 +58,27 @@
     "Check that my Obsidian vault can be read and count the notes.",
     "Run Learn from Obsidian once over the notes changed in the last 7 days."
   ],
+  "uiHints": {
+    "vaultPath": {
+      "label": "Vault folder",
+      "help": "Full path on the Gateway machine."
+    },
+    "exclude": {
+      "label": "Folders to leave out",
+      "help": "Never read, for example a journal folder."
+    },
+    "ignore": {
+      "label": "File patterns to ignore",
+      "help": "Optional. Like .gitignore, for example *.excalidraw.md or journal*."
+    }
+  },
+  "contracts": {
+    "tools": [
+      "obsidian_scribe_check",
+      "obsidian_scribe_list",
+      "obsidian_scribe_note"
+    ]
+  },
   "toolMetadata": {
     "obsidian_scribe_check": {
       "replaySafe": true
@@ -67,16 +88,6 @@
     },
     "obsidian_scribe_note": {
       "replaySafe": true
-    }
-  },
-  "uiHints": {
-    "vaultPath": {
-      "label": "Vault folder",
-      "help": "Full path on the Gateway machine."
-    },
-    "exclude": {
-      "label": "Folders to leave out",
-      "help": "Never read, for example a journal folder."
     }
   }
 }

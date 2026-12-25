@@ -23,6 +23,7 @@ openclaw plugins install clawhub:@palewire/obsidian-scribe
         config: {
           vaultPath: "/home/me/notes/My Vault",
           exclude: ["Journal", "Health"],
+          ignore: ["*.excalidraw.md", "private*"],
         },
       },
     },
@@ -38,7 +39,21 @@ Then, in your own chat: **"Turn on Learn from Obsidian."** The agent creates a d
 | `vaultName` | Name used in source keys. Use the same one on every machine. Default: the folder name. |
 | `include` | Only read these folders. Default: everything. |
 | `exclude` | Never read these folders. |
+| `ignore` | Never read notes matching these file patterns. Optional. See below. |
 | `maxNoteBytes` | Skip larger notes. Default 200000. |
+
+### Ignore patterns
+
+`ignore` works like a `.gitignore` file, without `!` exceptions. Case doesn't matter.
+
+| Pattern | Leaves out |
+| --- | --- |
+| `*.excalidraw.md` | Drawing files, anywhere |
+| `private*` | Any note or folder whose name starts with "private" |
+| `20??-??-??.md` | Daily notes named by date |
+| `templates/` | Every folder called `templates` |
+| `/Todo.md` | Only the `Todo.md` at the top of the vault |
+| `Work/**/draft*` | Drafts at any depth under `Work` |
 
 ## Tools
 

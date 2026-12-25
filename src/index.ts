@@ -34,6 +34,12 @@ export default defineToolPlugin({
             exclude: Type.Optional(
                 Type.Array(Type.String(), { description: "Never read notes under these folders." }),
             ),
+            ignore: Type.Optional(
+                Type.Array(Type.String(), {
+                    description:
+                        "Never read notes matching these patterns, such as *.excalidraw.md or journal*. Works like .gitignore, without ! exceptions.",
+                }),
+            ),
             maxNoteBytes: Type.Optional(
                 Type.Integer({
                     minimum: 1000,

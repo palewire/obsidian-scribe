@@ -8,9 +8,9 @@ The built-in Scribes tab lists only Knowledge's own scribes, so this one appears
 
 - Start from: the last 7 days, the last 30 days (default), today, or all notes.
 - Schedule: daily at 5:00 AM in the owner's time zone.
-- Folders to leave out. Suggest excluding anything private, such as journals, health or money notes.
+- Folders to leave out (`exclude`), and optionally file patterns to leave out (`ignore`, such as `journal*`). Suggest leaving out anything private, such as journals, health or money notes.
 
-Folders and the vault path are plugin settings (`plugins.entries.obsidian-scribe.config`), not part of the run message. Changing config needs the owner's say-so. Use the same `vaultName` on every machine that reads the same vault.
+Folders, patterns and the vault path are plugin settings (`plugins.entries.obsidian-scribe.config`), not part of the run message. Changing config needs the owner's say-so. Use the same `vaultName` on every machine that reads the same vault.
 
 ## Steps
 

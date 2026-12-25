@@ -1,5 +1,6 @@
 import { basename, isAbsolute, resolve } from "node:path";
 import { VaultError } from "./errors.js";
+import { ignoreMatcher } from "./ignore.js";
 
 /** The plugin settings as OpenClaw hands them over, before they are checked. */
 export type PluginConfig = {
@@ -7,6 +8,7 @@ export type PluginConfig = {
     vaultName?: string;
     include?: string[];
     exclude?: string[];
+    ignore?: string[];
     maxNoteBytes?: number;
 };
 
@@ -16,6 +18,7 @@ export type Settings = {
     vaultName: string;
     include: string[];
     exclude: string[];
+    ignored: (path: string) => boolean;
     maxNoteBytes: number;
 };
 
@@ -75,6 +78,7 @@ export function parseSettings(
         vaultName: config?.vaultName?.trim() || basename(vaultPath),
         include: folders(config?.include, "include"),
         exclude: folders(config?.exclude, "exclude"),
+        ignored: ignoreMatcher(config?.ignore),
         maxNoteBytes,
     };
 }

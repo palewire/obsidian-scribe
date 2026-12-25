@@ -6,7 +6,8 @@ skill it bundles. Read this file before changing anything.
 ## Layout
 
 - `src/vault.ts` reads the vault: a `Vault` class. `src/settings.ts` checks the config and
-  `src/redact.ts` removes likely secrets.
+  `src/redact.ts` removes likely secrets and
+  `src/ignore.ts` matches the ignore patterns.
 - `src/index.ts` is wiring only: it declares the tools and calls the client.
 - `src/*.test.ts` are the tests (`vitest`).
 - `skills/obsidian-scribe/SKILL.md` is the bundled skill. It is text only and is

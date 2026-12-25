@@ -135,6 +135,15 @@ describe("note", () => {
     });
 });
 
+describe("ignore patterns", () => {
+    it("leaves matching notes out of the list and refuses to fetch them", async () => {
+        const limited = vault({ ignore: ["*key*", "Home/"] });
+        expect((await limited.list()).notes.map((n) => n.path)).toEqual(["Work/Plan.md"]);
+        expect((await limited.check()).notes).toBe(1);
+        await expect(limited.note("Work/Keys.md")).rejects.toThrow("in scope");
+    });
+});
+
 describe("settings", () => {
     it("reads the environment and names the folder", () => {
         const settings = parseSettings(undefined, { OBSIDIAN_VAULT_PATH: "/notes/My Vault/" });

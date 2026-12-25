@@ -221,7 +221,7 @@ export class Vault {
 
     private inScope(path: string): boolean {
         const { include, exclude } = this.settings;
-        if (exclude.some((folder) => under(path, folder))) {
+        if (this.settings.ignored(path) || exclude.some((folder) => under(path, folder))) {
             return false;
         }
         return include.length === 0 || include.some((folder) => under(path, folder));

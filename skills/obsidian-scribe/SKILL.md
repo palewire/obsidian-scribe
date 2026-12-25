@@ -18,7 +18,7 @@ The source conventions belong to OpenClaw's `knowledge-source-ingest` skill. Rea
 | `obsidian_scribe_list` | Lists notes changed since a date, oldest change first, with a content hash. No note text. Page with `after`. |
 | `obsidian_scribe_note` | One note: text with likely secrets removed, tags, links, `skip`, `sourceKey`, `noteKey`, `manifestRow`. |
 
-All three are read-only. Hidden folders, Syncthing conflict copies and links are never read. Folders in the plugin's `exclude` setting are never read.
+All three are read-only. Hidden folders, Syncthing conflict copies and links are never read. Folders in the plugin's `exclude` setting and notes matching its `ignore` patterns are never read.
 
 ## Which job
 
