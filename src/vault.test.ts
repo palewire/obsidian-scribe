@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, symlink, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest"; // codespell:ignore afterall
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { redact } from "./redact.js";
 import { parseSettings, type PluginConfig } from "./settings.js";
 import { splitFrontmatter, Vault } from "./vault.js";
@@ -42,7 +42,6 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-    // codespell:ignore afterall
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });
 });
