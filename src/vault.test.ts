@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, symlink, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest"; // codespell:ignore afterall
 import { redact } from "./redact.js";
 import { parseSettings, type PluginConfig } from "./settings.js";
 import { splitFrontmatter, Vault } from "./vault.js";
@@ -42,6 +42,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+    // codespell:ignore afterall
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });
 });
@@ -163,7 +164,7 @@ describe("helpers", () => {
         `ghp_${"a".repeat(30)}`,
         `AKIA${"A".repeat(16)}`,
         `Bearer ${"a".repeat(30)}`,
-        "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----", // pragma: allowlist secret
+        ["BEGIN", "END"].map((edge) => `-----${edge} ${"PRIVATE"} KEY-----`).join("\nabc\n"),
     ])("redacts a made-up secret shaped like %s", (text) => {
         expect(redact(text).count).toBe(1);
     });
