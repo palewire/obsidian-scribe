@@ -1,0 +1,82 @@
+{
+  "id": "obsidian-scribe",
+  "name": "Obsidian Scribe",
+  "description": "Read an Obsidian vault for OpenClaw's Knowledge plugin: list changed notes and fetch one with likely secrets removed. Read-only.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "vaultPath": {
+        "type": "string",
+        "description": "Full path of the vault folder on the Gateway machine. Defaults to OBSIDIAN_VAULT_PATH."
+      },
+      "vaultName": {
+        "type": "string",
+        "description": "Name used in source keys. Use the same name on every machine. Default: the folder name."
+      },
+      "include": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Only read notes under these folders. Leave out to read the whole vault."
+      },
+      "exclude": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Never read notes under these folders."
+      },
+      "maxNoteBytes": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 1000000,
+        "description": "Notes larger than this are skipped. Default 200000."
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "contracts": {
+    "tools": [
+      "obsidian_scribe_check",
+      "obsidian_scribe_list",
+      "obsidian_scribe_note"
+    ]
+  },
+  "skills": [
+    "./skills"
+  ],
+  "categories": [
+    "research"
+  ],
+  "recommendedPrompts": [
+    "Turn on Learn from Obsidian for my vault.",
+    "Check that my Obsidian vault can be read and count the notes.",
+    "Run Learn from Obsidian once over the notes changed in the last 7 days."
+  ],
+  "toolMetadata": {
+    "obsidian_scribe_check": {
+      "replaySafe": true
+    },
+    "obsidian_scribe_list": {
+      "replaySafe": true
+    },
+    "obsidian_scribe_note": {
+      "replaySafe": true
+    }
+  },
+  "uiHints": {
+    "vaultPath": {
+      "label": "Vault folder",
+      "help": "Full path on the Gateway machine."
+    },
+    "exclude": {
+      "label": "Folders to leave out",
+      "help": "Never read, for example a journal folder."
+    }
+  }
+}
