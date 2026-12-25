@@ -135,6 +135,27 @@ describe("note", () => {
     });
 });
 
+describe("secrets outside the body text", () => {
+    it("keeps them out of tags, links and everything else returned", async () => {
+        const key = `sk-${"a".repeat(30)}`;
+        const token = `ghp_${"b".repeat(30)}`;
+        await put(
+            "Odd/Leak.md",
+            `---\ntags: [${key}, fine]\n---\n${LONG} [[${token}]] [[Real Note]] #${key}`,
+            "2026-02-07",
+        );
+        const note = await vault().note("Odd/Leak.md");
+        expect(JSON.stringify(note)).not.toContain(key);
+        expect(JSON.stringify(note)).not.toContain(token);
+        expect(note.tags).toEqual(["fine"]);
+        expect(note.links).toEqual(["Real Note"]);
+        await put("Odd/Huge.md", `[[${token}]] ${"x".repeat(2000)}`, "2026-02-07");
+        const skipped = await vault({ maxNoteBytes: 1000 }).note("Odd/Huge.md");
+        expect(JSON.stringify(skipped)).not.toContain(token);
+        await rm(join(root, "Odd"), { recursive: true });
+    });
+});
+
 describe("ignore patterns", () => {
     it("leaves matching notes out of the list and refuses to fetch them", async () => {
         const limited = vault({ ignore: ["*key*", "Home/"] });

@@ -2,7 +2,7 @@
   "id": "obsidian-scribe",
   "name": "Obsidian Scribe",
   "description": "Read an Obsidian vault for OpenClaw's Knowledge plugin: list changed notes and fetch one with likely secrets removed. Read-only.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "configSchema": {
     "type": "object",
     "properties": {
