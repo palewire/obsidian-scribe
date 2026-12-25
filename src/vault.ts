@@ -3,7 +3,7 @@ import type { Stats } from "node:fs";
 import { lstat, readdir, readFile, realpath, stat } from "node:fs/promises";
 import { join, sep } from "node:path";
 import { VaultError } from "./errors.js";
-import { redact } from "./redact.js";
+import { redact, REDACTED } from "./redact.js";
 import type { Settings } from "./settings.js";
 
 export const DEFAULT_LIMIT = 40;
@@ -48,6 +48,11 @@ function hash(data: string | Buffer): string {
 
 function under(path: string, folder: string): boolean {
     return path === folder || path.startsWith(`${folder}/`);
+}
+
+/** False for a tag or link that redaction touched. */
+function isClean(value: string): boolean {
+    return !value.includes(REDACTED.slice(1, -1));
 }
 
 /**
@@ -190,13 +195,15 @@ export class Vault {
             skip = "empty";
         }
         const clean = skip === null ? redact(data.toString("utf8")) : { text: "", count: 0 };
+        // Tags and links come from the redacted text only, so a secret cannot slip out through them.
+        const safe = splitFrontmatter(clean.text);
         const mark = `NOTE-${randomUUID()}`;
         return {
             ...summary,
             sourceKey: `obsidian:${this.settings.vaultName}/${path}`,
             absolutePath,
-            tags: skip === "opted-out" ? [] : tagsOf(frontmatter, body),
-            links: skip === "opted-out" ? [] : linksOf(body),
+            tags: tagsOf(safe.frontmatter, safe.body).filter(isClean),
+            links: linksOf(safe.body).filter(isClean),
             skip,
             redactions: clean.count,
             manifestRow: { id: path, occurred_at: summary.modified, sha256: summary.sha256 },

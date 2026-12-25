@@ -6,6 +6,12 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- Likely secrets in tags and links are now removed too. In 0.1.0 only the note text was redacted, so a secret written as a tag or a `[[link]]` was still returned.
+
 ## [0.1.0]
 
 First release.
